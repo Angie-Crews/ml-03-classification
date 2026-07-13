@@ -13,25 +13,47 @@ Project links:
 
 ## Project Description
 
-This project focuses on how to build models that predict a category.
+This project focuses on building and evaluating binary classification models
+using the diabetes dataset in a full Module 3 workflow.
 
-We learn to:
+Completed work includes:
 
-- train and evaluate a classifier (e.g., decision tree, logistic regression, k-NN)
-- read a confusion matrix and classification report
-- interpret accuracy, precision, recall, and F1
-- choose a model based on the problem and the data
+- training and evaluating Decision Tree, SVM, and Neural Network models
+- comparing feature-set cases with train and test metrics
+- interpreting confusion matrices and classification reports
+- exploring threshold changes (base, raise, lower) for precision/recall tradeoffs
+- saving discussion-ready images and submission content
 
-## Example Notebook (Custom Notebook Next)
+## Assignment Notebooks
 
-Keep the example notebook as it is.
-Either copy it or use it to build a new notebook that ends in _yourname.
-See [docs/your-files.md] for more.
+Main notebooks used for this assignment:
 
-Links:
+- [notebooks/ml_03_case.ipynb](notebooks/ml_03_case.ipynb)
+- [notebooks/ml_03_discussion.ipynb](notebooks/ml_03_discussion.ipynb)
 
-- [ml_03_case.ipynb](notebooks/ml_03_case.ipynb)
-- Planned custom notebook filename: `notebooks/ml_03_crews.ipynb`
+## Module 3 Assignment Outputs
+
+Saved visuals for lab and discussion prompts:
+
+- [docs/images/decision_tree_diabetes_bmi_age.png](docs/images/decision_tree_diabetes_bmi_age.png)
+- [docs/images/svc_support_vectors_diabetes_bmi_age.png](docs/images/svc_support_vectors_diabetes_bmi_age.png)
+- [docs/images/confusion_matrix_best_model_diabetes.png](docs/images/confusion_matrix_best_model_diabetes.png)
+- [docs/images/d3_base_histogram.png](docs/images/d3_base_histogram.png)
+- [docs/images/d3_base_metrics_table.png](docs/images/d3_base_metrics_table.png)
+- [docs/images/d3_base_confusion_matrix.png](docs/images/d3_base_confusion_matrix.png)
+- [docs/images/d3_raise_histogram.png](docs/images/d3_raise_histogram.png)
+- [docs/images/d3_raise_metrics_table.png](docs/images/d3_raise_metrics_table.png)
+- [docs/images/d3_raise_confusion_matrix.png](docs/images/d3_raise_confusion_matrix.png)
+- [docs/images/d3_lower_histogram.png](docs/images/d3_lower_histogram.png)
+- [docs/images/d3_lower_metrics_table.png](docs/images/d3_lower_metrics_table.png)
+- [docs/images/d3_lower_confusion_matrix.png](docs/images/d3_lower_confusion_matrix.png)
+
+Threshold exploration summary:
+
+- Base threshold (0.50): balanced precision/recall
+- Raised threshold (0.70): higher specificity and precision, lower recall
+- Lowered threshold (0.30): higher recall (sensitivity), lower specificity
+
 
 ## Working Files
 
