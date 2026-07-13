@@ -4,7 +4,12 @@
 [![Python 3.14](https://img.shields.io/badge/python-3.14%2B-blue?logo=python)](./pyproject.toml)
 [![MIT](https://img.shields.io/badge/license-see%20LICENSE-yellow.svg)](./LICENSE)
 
-> Professional Python project: building and evaluating classification models.
+> Professional Python project by Angie Crews: building and evaluating classification models.
+
+Project links:
+
+- Repository: https://github.com/Angie-Crews/ml-03-classification
+- Documentation site: https://angie-crews.github.io/ml-03-classification/
 
 ## Project Description
 
@@ -81,7 +86,7 @@ with your personal details and screenshot file names as needed.
 1. Your name:
 	[Angie Crews]
 2. Clickable link to your new GitHub repo:
-	[(https://github.com/Angie-Crews/ml-03-classification)]
+	https://github.com/Angie-Crews/ml-03-classification
 3. Name of the project repository started with:
 	`ml-03-classification`
 4. Focus of the project (based on README):
@@ -93,7 +98,7 @@ with your personal details and screenshot file names as needed.
 ### Phase 1.2: Machine Terminal to Clone and Open in Code
 
 1. Full git clone command used:
-	`git clone https://github.com/<your-username>/ml-03-classification`
+	`git clone https://github.com/Angie-Crews/ml-03-classification`
 2. Screenshot after cloning from `Repos/`:
 	`docs/images/phase_1_2_clone_terminal.png`
 3. New folder created in `Repos/`:
