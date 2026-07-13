@@ -71,6 +71,152 @@ Executed successfully!
 
 A new file `project.log` will appear in the root project folder.
 
+## Phase 1 Activity Record (1.1 - 1.7)
+
+Use this section as the submitted record for Phase 1. Replace bracketed placeholders
+with your personal details and screenshot file names as needed.
+
+### Phase 1.1: Getting Started
+
+1. Your name:
+	[Angie Crews]
+2. Clickable link to your new GitHub repo:
+	[(https://github.com/Angie-Crews/ml-03-classification)]
+3. Name of the project repository started with:
+	`ml-03-classification`
+4. Focus of the project (based on README):
+	Building and evaluating classification models, including confusion matrix,
+	classification report, and metrics (accuracy, precision, recall, F1).
+5. Screenshot of GitHub repo Settings / Pages after enabling GitHub Actions:
+	`docs/images/phase_1_1_pages_settings.png`
+
+### Phase 1.2: Machine Terminal to Clone and Open in Code
+
+1. Full git clone command used:
+	`git clone https://github.com/<your-username>/ml-03-classification`
+2. Screenshot after cloning from `Repos/`:
+	`docs/images/phase_1_2_clone_terminal.png`
+3. New folder created in `Repos/`:
+	`ml-03-classification`
+4. Command used to change into the new folder:
+	`cd ml-03-classification`
+5. Screenshot after opening in VS Code with `code .`:
+	`docs/images/phase_1_2_code_dot.png`
+
+### Phase 1.3: Set Up the Environment
+
+1. Commands used to set up environment:
+
+```shell
+uv self update
+uv python pin 3.14
+uv lock --upgrade
+uv sync --extra dev --extra docs --upgrade
+uvx pre-commit install
+uvx pre-commit autoupdate
+uvx pre-commit run --all-files
+```
+
+2. Screenshot verifying `.venv` exists in project root:
+	`docs/images/phase_1_3_venv_created.png`
+3. Screenshot after setting up pre-commit hooks:
+	`docs/images/phase_1_3_precommit_setup.png`
+4. How to ensure VS Code uses local `.venv` via Command Palette:
+	Open Command Palette (`Ctrl+Shift+P`) -> run `Python: Select Interpreter` ->
+	choose the interpreter in `.venv/Scripts/python.exe` for this project.
+
+### Phase 1.4: Explore the Project Shape
+
+1. One thing different about this project:
+	It emphasizes classification workflows and evaluation metrics
+	(precision, recall, F1, confusion matrix), not only basic EDA.
+2. Python version expected:
+	Python `3.14+`.
+3. How this was verified:
+	`pyproject.toml` includes `requires-python = ">=3.14"` and
+	`pythonVersion = "3.14"`; `.python-version` is `3.14`.
+4. Does the project have `pyproject.toml`:
+	Yes.
+5. Something interesting about this file:
+	It centralizes package metadata plus tool settings for Ruff, Pyright, pytest,
+	and build configuration.
+6. Where most analysis work takes place:
+	`notebooks/` and `docs/` (with supporting example app code in `src/mlstudio/`).
+7. How this was figured out:
+	Reviewed `README.md` working-file guidance and confirmed against folder/file
+	structure in the repository.
+
+### Phase 1.5: Run the Examples (App + Notebook)
+
+1. How examples were run (specific):
+
+```shell
+uv run python -m mlstudio.app_case
+uv run python -m nbconvert --to notebook --execute --inplace notebooks/ml_03_case.ipynb
+```
+
+2. Did examples run the first time:
+	Yes.
+3. If not, what happened and resolution:
+	Not applicable.
+4. Results obtained:
+	App output included MAE `0.48`, R-squared `1.00`, predicted score `83.4`, and
+	`Executed successfully!`. Notebook execution completed and wrote outputs in-place.
+5. Screenshot showing results:
+	`docs/images/phase_1_5_results_terminal.png`
+6. Did examples complete successfully:
+	Yes.
+7. If not, what happened:
+	Not applicable.
+8. Challenges encountered:
+	Non-fatal notebook warnings on Windows (event loop and unencrypted kernel warning).
+9. How challenges were solved:
+	Confirmed success by exit code `0` and successful notebook write output.
+
+### Phase 1.6: Reviewing the Log
+
+1. Did a new `project.log` file appear in root:
+	Yes.
+2. If not, what happened:
+	Not applicable.
+3. Interesting portion of `project.log`:
+
+```text
+2026-07-12 19:07:14 | INFO | M03 | Fitting DecisionTreeClassifier(max_depth=3)
+2026-07-12 19:07:14 | INFO | M03 | Test accuracy: 0.986
+2026-07-12 19:07:14 | INFO | M03 | Per-class precision / recall / F1:
+2026-07-12 19:07:14 | INFO | M03 | SUMMARY
+2026-07-12 19:07:14 | INFO | M03 | Target:    species  (classification)
+2026-07-12 19:07:14 | INFO | M03 | Model:     DecisionTreeClassifier(max_depth=3)
+```
+
+4. What it shows and why chosen:
+	This section shows the model training configuration, evaluation quality, and summary
+	context in one compact block, making it a strong proof of successful classifier run.
+
+### Phase 1.7: After Success
+
+1. Were add/commit/push successful the first time:
+	[Update after push]
+2. If not, what happened and resolution:
+	[Update if needed]
+3. What part verifies successful example run:
+	`project.log` summary and success lines, plus executed notebook outputs.
+4. Describe the example results:
+	The app and notebook both executed successfully; classifier workflow produced strong
+	accuracy and class-level precision/recall/F1 output.
+5. Screenshot of GitHub repo showing results:
+	`docs/images/phase_1_7_github_repo_results.png`
+6. Hardest part so far:
+	[Add your reflection]
+7. What this example does:
+	Demonstrates an end-to-end classification workflow from dataset loading through model
+	training, evaluation, and documented outputs.
+8. How these tools/techniques could apply elsewhere:
+	I can reuse this exact process on a new dataset by changing features and target,
+	training a classifier, evaluating with confusion matrix and F1 metrics, and
+	documenting reproducible results in the notebook and project log.
+
 ## Command Reference
 
 <details>
@@ -200,3 +346,6 @@ Additional project instructions, terms, and notes:
 ## License
 
 [MIT](./LICENSE)
+
+
+[def]: https://github.com/Angie-Crews/ml-03-classification
