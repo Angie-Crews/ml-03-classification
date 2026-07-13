@@ -22,7 +22,7 @@ We learn to:
 - interpret accuracy, precision, recall, and F1
 - choose a model based on the problem and the data
 
-## Example Notebook + Your Notebook
+## Example Notebook (Custom Notebook Next)
 
 Keep the example notebook as it is.
 Either copy it or use it to build a new notebook that ends in _yourname.
@@ -31,6 +31,7 @@ See [docs/your-files.md] for more.
 Links:
 
 - [ml_03_case.ipynb](notebooks/ml_03_case.ipynb)
+- Planned custom notebook filename: `notebooks/ml_03_crews.ipynb`
 
 ## Working Files
 
@@ -202,9 +203,9 @@ uv run python -m nbconvert --to notebook --execute --inplace notebooks/ml_03_cas
 ### Phase 1.7: After Success
 
 1. Were add/commit/push successful the first time:
-	[Update after push]
+	Yes.
 2. If not, what happened and resolution:
-	[Update if needed]
+	Not applicable.
 3. What part verifies successful example run:
 	`project.log` summary and success lines, plus executed notebook outputs.
 4. Describe the example results:
@@ -213,7 +214,8 @@ uv run python -m nbconvert --to notebook --execute --inplace notebooks/ml_03_cas
 5. Screenshot of GitHub repo showing results:
 	`docs/images/phase_1_7_github_repo_results.png`
 6. Hardest part so far:
-	[Add your reflection]
+	The hardest part was making sure the notebook used the correct project
+	environment and that all executed results were saved before pushing to GitHub.
 7. What this example does:
 	Demonstrates an end-to-end classification workflow from dataset loading through model
 	training, evaluation, and documented outputs.
