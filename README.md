@@ -13,8 +13,10 @@ Project links:
 
 ## Project Description
 
-This project focuses on building and evaluating binary classification models
-using the diabetes dataset in a full Module 3 workflow.
+This project documents Module 3 classification work across two tracks:
+
+- diabetes-based model comparison and threshold analysis
+- penguins-based custom Phase 5 target-change experiment (`species` -> `sex`)
 
 Completed work includes:
 
@@ -22,6 +24,7 @@ Completed work includes:
 - comparing feature-set cases with train and test metrics
 - interpreting confusion matrices and classification reports
 - exploring threshold changes (base, raise, lower) for precision/recall tradeoffs
+- applying a Phase 5 custom target change (`species` -> `sex`) in the custom notebook
 - saving discussion-ready images and submission content
 
 ## Assignment Notebooks
@@ -29,6 +32,7 @@ Completed work includes:
 Main notebooks used for this assignment:
 
 - [notebooks/ml_03_case.ipynb](notebooks/ml_03_case.ipynb)
+- [notebooks/ml_03_crews.ipynb](notebooks/ml_03_crews.ipynb)
 - [notebooks/ml_03_discussion.ipynb](notebooks/ml_03_discussion.ipynb)
 
 ## Module 3 Assignment Outputs
@@ -101,13 +105,13 @@ A new file `project.log` will appear in the root project folder.
 
 ## Phase 1 Activity Record (1.1 - 1.7)
 
-Use this section as the submitted record for Phase 1. Replace bracketed placeholders
-with your personal details and screenshot file names as needed.
+Use this section as the submitted record for Phase 1.
+Update personal details and screenshot file names as needed.
 
 ### Phase 1.1: Getting Started
 
 1. Your name:
-	[Angie Crews]
+	Angie Crews
 2. Clickable link to your new GitHub repo:
 	https://github.com/Angie-Crews/ml-03-classification
 3. Name of the project repository started with:
@@ -246,29 +250,62 @@ uv run python -m nbconvert --to notebook --execute --inplace notebooks/ml_03_cas
 	training a classifier, evaluating with confusion matrix and F1 metrics, and
 	documenting reproducible results in the notebook and project log.
 
-## Command Reference
+## Phase 2 Narrative (Change Authorship)
 
-<details>
-<summary>Show command reference</summary>
+In Phase 2, I updated project ownership details and links so the repository,
+documentation, and metadata reflect my custom project work.
 
-### In a machine terminal (open in your `Repos` folder)
+Key outcomes:
 
-After you get a copy of this repo in your own GitHub account,
-open a machine terminal in your `Repos` folder:
+- repository and docs point to my GitHub account and Pages site
+- authorship references were reviewed and aligned to my project identity
+- project files are now ready for personal narrative and custom results
 
-```shell
-# Replace username with YOUR GitHub username.
-git clone https://github.com/username/ml-03-classification
+## Phase 3 Narrative (Read and Understand)
 
-cd ml-03-classification
-code .
-```
+In Phase 3, I worked through the example workflow to understand each section:
+imports, data loading, train/test split, fitting a classifier, evaluation,
+and parameter sweep behavior.
 
-### In a VS Code terminal
+Key outcomes:
 
-These are listed for convenience.
-For best results, follow the detailed instructions in
-[pro-analytics-02 guide](https://denisecase.github.io/pro-analytics-02/).
+- verified how metric choice affects interpretation
+- connected confusion-matrix patterns to model quality decisions
+- identified where to make a focused technical change in Phase 4
+
+## Phase 4 Narrative (Modify)
+
+In Phase 4, I made a small technical modification by training a second tree
+with `class_weight="balanced"` and comparing it to baseline at the same depth.
+
+Observed comparison:
+
+- baseline: accuracy `0.9855`, macro F1 `0.9822`
+- balanced: accuracy `0.9565`, macro F1 `0.9475`
+
+Conclusion:
+
+- class weighting did not improve results for this split
+- baseline remained the better choice for this notebook version
+
+## Phase 5 Narrative (Apply)
+
+In Phase 5, I applied the workflow to a new target by changing from
+`species` (3-class) to `sex` (2-class) while keeping the same feature set for
+a fair, controlled comparison.
+
+Observed comparison:
+
+- species baseline: accuracy `0.9855`, macro F1 `0.9822`
+- sex apply run: accuracy `0.8358`, macro F1 `0.8334`
+
+Conclusion:
+
+- the `sex` target is harder for this feature set than `species`
+- added visuals (boxplots, heatmap, normalized confusion matrix, PR curve)
+  improved readability of class overlap and tradeoffs
+
+## Commands Used
 
 ```shell
 uv self update
@@ -277,90 +314,16 @@ uv lock --upgrade
 uv sync --extra dev --extra docs --upgrade
 
 uvx pre-commit install
-uvx pre-commit autoupdate
-
-git add -A
-uvx pre-commit run --all-files
-# repeat if changes were made
 uvx pre-commit run --all-files
 
-# run the example module to verify the environment (.venv/)
 uv run python -m mlstudio.app_case
+uv run python -m nbconvert --to notebook --execute --inplace notebooks/ml_03_case.ipynb
 
-# run common chores
 uv run ruff format .
 uv run ruff check . --fix
 uv run python -m pyright
 uv run python -m pytest
-uv run python -m zensical build
-
-# save progress
-git add -A
-git commit -m "update"
-git push -u origin main
 ```
-
-</details>
-
-## Notes
-
-- Use the **UP ARROW** and **DOWN ARROW** in the terminal to scroll through past commands.
-- Use `CTRL+f` to find (and replace) text within a file.
-- You do not need to add to or modify `tests/`. They are provided for example only.
-- Many files are silent helpers. Explore as you like, but nothing is required.
-- You do NOT need to understand everything; understanding builds naturally over time.
-
-## Troubleshooting >>>
-
-If you see something like this in your terminal: `>>>` or `...`
-You accidentally started Python interactive mode.
-It happens.
-Press `Ctrl+c` (both keys together) or `Ctrl+Z` then `Enter` on Windows.
-
-## Example Output (Can Remove this Section after You Verify)
-
-```shell
-| INFO | ML | Summarize workflow........
-| INFO | ML | ========================
-| INFO | ML | SUMMARY
-| INFO | ML | ========================
-| INFO | ML | Dataset: hours_scores_case
-| INFO | ML | Original rows: 10
-| INFO | ML | Clean rows: 10
-| INFO | ML | Features: ['hours_studied', 'practice_quizzes', 'attendance_pct', 'sleep_hours', 'prior_score']
-| INFO | ML | Target: score
-| INFO | ML | ----- in a script, call plt.show() once at the end to display all charts -----
-| INFO | ML | ----- in a script, CLOSE the chart windows with the close button to CONTINUE -----
-| INFO | ML | Workflow complete
-| INFO | ML | IMPORTANT: This script creates chart windows.
-| INFO | ML | Close chart windows and terminate this process with CTRL+c as needed.
-| INFO | ML | ========================
-| INFO | ML | Executed successfully!
-| INFO | ML | ========================
-```
-
-## Findings and Visuals
-
-Take screenshots of your charts and provide them here with a discussion.
-In Markdown, display a figure by using:
-an exclamation mark immediately followed by square brackets containing a useful caption
-immediately followed by parentheses containing the relative path to your figure.
-Note: When you start typing the path with a dot (.) for "here, in this directory",
-the IDE may help complete the path.
-
-In your custom project, follow this example, but
-
-- your figures and narrative should reflect your work,
-- this `README.md` should include your commands, process, and visuals, and
-- `docs/index.md` should include your narrative.
-
-Remove unnecessary instructional comments in your custom files.
-
-Update figures to present interesting results from your custom project:
-
-![Provide a Useful Caption](./docs/images/Figure_1.png)
-
-![Provide a Useful Caption](./docs/images/Figure_2.png)
 
 ## Project Documentation
 
@@ -375,6 +338,3 @@ Additional project instructions, terms, and notes:
 ## License
 
 [MIT](./LICENSE)
-
-
-[def]: https://github.com/Angie-Crews/ml-03-classification

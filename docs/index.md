@@ -21,85 +21,177 @@ to get the example projects running on your machine.
 
 ## Phase 4. Technical Modification
 
-Describe your small technical modification to the example project.
+In Phase 4, I made one small technical change to the classifier workflow.
+I trained a second decision tree using `class_weight="balanced"` and compared it
+to the baseline tree at the same `max_depth=3`.
 
-Include:
+Why I chose this change:
 
-- What you changed
-- Why you chose that change
-- How you verified that it worked
-- What result, output, chart, metric, or behavior confirmed the change
+- It is a focused one-line model change.
+- It directly tests whether weighting classes helps minority-class outcomes.
+- It gives a clear precision/recall tradeoff discussion for classification.
 
-Compared with the example project,
-explain what is different and why the change matters.
+How I verified it worked:
 
-Was it easy, or surprisingly challenging and why do you think so?
+- I fit both models on the same train split.
+- I compared accuracy, macro precision, macro recall, and macro F1 in one table.
+- I generated side-by-side confusion matrices on the same test set.
+
+Observed results in this run:
+
+- Baseline: accuracy 0.9855, macro recall 0.9762, macro F1 0.9822
+- Balanced: accuracy 0.9565, macro recall 0.9540, macro F1 0.9475
+
+What changed compared with the example project:
+
+- The example evaluates one model configuration.
+- My version adds a controlled baseline-vs-balanced comparison.
+- The comparison showed that class balancing did not improve this dataset/split and
+	increased Adelie/Chinstrap confusion.
+
+Why the change matters:
+
+- It demonstrates analyst judgment instead of accepting default settings.
+- It documents evidence for keeping the baseline model.
+- It reinforces that metric choice and confusion patterns must be interpreted,
+	not just reported.
+
+Difficulty:
+
+- The coding change was easy.
+- The more important challenge was interpretation: deciding whether a lower
+	accuracy could be acceptable if class-level behavior improved.
+- In this case, both overall and macro metrics were better for baseline,
+	so baseline remained the better choice.
 
 ## Phase 5. Custom Project
 
-Describe your custom project and how you made your modeling decisions.
+For Phase 5, I applied the same classifier workflow to a new target variable,
+changing the project from 3-class species prediction to 2-class sex prediction.
 
-Be specific about what changed from the example project.
+What changed from the example:
+
+- I kept the same dataset (`penguins`) and numeric features.
+- I changed the target from `species` to `sex`.
+- I kept split settings and model family consistent for fair comparison.
+- I evaluated with accuracy, macro precision/recall/F1, and confusion matrix.
 
 ### Basis and Data
 
-Describe the dataset, input, or example you started with.
+The project started from the same Seaborn penguins example dataset.
 
-Include:
-
-- The original example dataset or input
-- The data source
-- Why you chose it, kept it, or changed it
-- Any important limitations or assumptions
+- Original example input: Seaborn `penguins` dataset
+- Data source: `sns.load_dataset("penguins")`
+- Why I kept it: enables a direct, controlled comparison with the example
+	without introducing new data quality differences
+- Limitation: this is a small, curated teaching dataset and may not reflect
+	the noise and drift seen in production data
 
 ### Modeling Approach
 
-Describe the problem type and modeling approach for this project.
+This is a supervised classification task.
 
-Include:
-
-- Is this supervised or unsupervised and how do you know
-- Is this classification, regression, clustering, recommendation, forecasting, or another type of ML task
-- What kind of target works well for this approach
-- Why your selected model or method is appropriate
+- Supervised vs unsupervised: supervised, because a target label is defined
+- Task type: classification
+- Targets suited for this approach: discrete categorical labels (`species`, `sex`)
+- Model choice: DecisionTreeClassifier is appropriate as a baseline because it is
+	interpretable, handles nonlinear splits, and works well for quick comparison work
 
 ### Target
 
-Describe the example target variable.
+Example target variable: `species` (3 classes).
 
-Then describe your chosen target variable.
+Chosen target variable: `sex` (2 classes).
 
-Explain how your target choice changes the modeling approach, interpretation, or evaluation.
+How this changed interpretation/evaluation:
+
+- The task became a binary classification problem.
+- Class confusion is interpreted as Female vs Male misclassification.
+- The same metrics still apply, but confusion-matrix reading is simpler and
+	directly tied to the two-way error tradeoff.
 
 ### Features
 
-Describe the example features.
+I kept the example numeric features:
 
-Then describe the features you used to predict your target.
+- `bill_length_mm`
+- `bill_depth_mm`
+- `flipper_length_mm`
+- `body_mass_g`
 
-Explain what you changed, added, removed, or kept and why.
+Feature decision:
+
+- Kept the same features to isolate target-change effects
+- No added features in this step, because the goal was controlled comparison
+	rather than feature engineering
 
 ### Evaluation and Results
 
-Describe how you evaluated your model.
+I evaluated both the baseline `species` model and the Phase 5 `sex` model with:
 
-Include:
+- accuracy
+- macro precision
+- macro recall
+- macro F1
+- confusion matrix
+- normalized confusion matrix
+- precision-recall curve (Male as positive class)
 
-- The metric or evidence you used
-- The main result
-- Whether the result was useful, interesting, surprising, or disappointing
-- Any weakness, limitation, or next improvement
+Main comparison result from this run:
+
+- `species` baseline: accuracy 0.9855, macro F1 0.9822
+- `sex` apply run: accuracy 0.8358, macro F1 0.8334
+
+Confusion matrix for `sex`:
+
+- True Female predicted Female: 24
+- True Female predicted Male: 9
+- True Male predicted Female: 2
+- True Male predicted Male: 32
+
+Interpretation:
+
+- The `sex` target is meaningfully harder than `species` for this feature set.
+- Most errors are Female classified as Male in this split.
+- The normalized confusion matrix showed asymmetric recall by class:
+	Female recall was lower than Male recall.
+- The precision-recall curve for Male produced average precision (AP) of about 0.779,
+	confirming moderate separability and threshold-sensitive tradeoffs.
+
+Limitations / next improvements:
+
+- Try additional classifiers (e.g., KNN or logistic regression) on the same split.
+- Add feature engineering and scaling where appropriate.
+- Evaluate stability across multiple random seeds.
 
 ### Summary
 
-Summarize your custom project.
+I implemented the custom project by reusing the full workflow and changing only the
+target from `species` to `sex`.
 
-Include:
+Results showed a clear performance drop compared with the example target,
+which confirmed that target choice can strongly affect difficulty even with the
+same model and features.
 
-- How you implemented your custom model
-- What results you got
-- What you learned
-- How well you exercised the skills covered in this project
-- What kinds of real problems you could apply these skills to in the future
+What I learned:
 
-Display at least one image or screenshot showing your work.
+- controlled comparisons are valuable for model reasoning
+- confusion matrices explain error direction better than accuracy alone
+- metric choice must match the real cost of mistakes
+
+Skills exercised:
+
+- supervised classification setup
+- reproducible train/test split with stratification
+- model fitting and evaluation
+- interpretation and documentation of results
+
+Potential real-world applications:
+
+- medical screening triage
+- customer risk categorization
+- quality-control defect classification
+
+Screenshot evidence:
+
+- Phase 5 confusion matrix from `TARGET_COL = "sex"` (captured from notebook output)
